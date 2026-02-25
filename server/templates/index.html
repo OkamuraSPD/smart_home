@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1 class="hero__title">Dashboard</h1>
+    <p class="hero__subtitle">
+      Přehled zařízení v síti, konfigurace pinů, testování přes virtuální zařízení.
+    </p>
+
+    <div class="cards">
+      <a class="card" href="/devices">
+        <div class="card__title">Zařízení</div>
+        <div class="card__text">Seznam, online/offline, rychlé ovládání a konfigurace pinů.</div>
+      </a>
+
+      <div class="card card--muted">
+        <div class="card__title">Automatizace</div>
+        <div class="card__text">Později (pravidla/scény).</div>
+      </div>
+
+      <div class="card card--muted">
+        <div class="card__title">Logy</div>
+        <div class="card__text">Později (události, změny stavů).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel__title">Jak to funguje</div>
+    <div class="panel__text">
+      Zařízení posílá heartbeat na <code>POST /api/hello</code> a server si udržuje registry v souboru
+      <code>devices_registry.json</code>. Web načítá data přes <code>fetch</code>.
+    </div>
+  </section>
+{% endblock %}

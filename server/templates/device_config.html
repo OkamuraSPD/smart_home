@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Konfigurace{% endblock %}
+
+{% block content %}
+  <div class="pagehead">
+    <div>
+      <h1 class="pagehead__title">Konfigurace zařízení</h1>
+      <p class="pagehead__subtitle">ID: <code id="devId">{{ dev_id }}</code></p>
+    </div>
+
+    <div class="pagehead__actions">
+      <a class="btn btn--ghost" href="/devices">Zpět</a>
+      <button class="btn" id="saveBtn">Uložit</button>
+    </div>
+  </div>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel__title">Základní info</div>
+
+      <label class="label">Název</label>
+      <input class="input" id="name" placeholder="např. Obyvak-ESP">
+
+      <label class="label">Místnost</label>
+      <input class="input" id="room" placeholder="např. Obývák">
+
+      <div class="hint">
+        Ukládá se do <code>devices_registry.json</code> na serveru.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__title">Piny</div>
+      <div class="panel__text">
+        Digital = 0/1. Analog = ADC rozsah (min/max). U analog se min/max zobrazí, u digitálu se schová.
+      </div>
+
+      <div class="row2" style="margin:10px 0;">
+        <button class="btn btn--ghost" id="addPinBtn" type="button">+ Přidat pin</button>
+        <button class="btn btn--ghost" id="resetPinsBtn" type="button">Vymazat piny</button>
+      </div>
+
+      <div class="tablewrap">
+        <table class="table table--compact">
+          <thead>
+            <tr>
+              <th class="col-gpio">GPIO</th>
+              <th class="col-dir">Směr</th>
+              <th class="col-signal">Signál</th>
+              <th class="col-label">Popisek</th>
+              <th class="col-thing">Typ</th>
+              <th class="col-inv">Invert</th>
+              <th class="col-pull">Pull</th>
+              <th class="col-minmax">Min</th>
+              <th class="col-minmax">Max</th>
+              <th class="col-def">Default</th>
+              <th class="col-x"></th>
+            </tr>
+          </thead>
+          <tbody id="pinsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hint">
+        Tip: Pro analog input se často používá 0–4095 (ESP32). Pro digital output je default pouze 0/1.
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/device_config.js"></script>
+{% endblock %}

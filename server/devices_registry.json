@@ -1,0 +1,37 @@
+{
+  "devices": {
+    "VESP32_A1B2C3": {
+      "ip": "127.0.0.1:9100",
+      "fw": "v0.1",
+      "name": "Virtual-ESP32",
+      "board": "virtual-esp32",
+      "last_seen": 1772053201,
+      "room": "Obývák",
+      "pins": {
+        "34": {
+          "direction": "output",
+          "signal": "digital",
+          "label": "Dvere",
+          "thing": "sensor"
+        }
+      }
+    },
+    "VESP32_A1B2C4": {
+      "ip": "127.0.0.1:9200",
+      "fw": "v0.1",
+      "name": "Virtual-ESP32",
+      "board": "virtual-esp32-C3",
+      "last_seen": 1772053077,
+      "room": "",
+      "pins": {
+        "26": {
+          "direction": "output",
+          "signal": "digital",
+          "label": "",
+          "thing": "",
+          "default_value": 0
+        }
+      }
+    }
+  }
+}

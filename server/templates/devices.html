@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Zařízení{% endblock %}
+
+{% block content %}
+  <div class="pagehead">
+    <div>
+      <h1 class="pagehead__title">Zařízení</h1>
+      <p class="pagehead__subtitle">Online = viděno v posledních 30 s</p>
+    </div>
+
+    <div class="pagehead__actions">
+      <button class="btn" id="refreshBtn">Obnovit</button>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="tablewrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Stav</th>
+            <th>Název</th>
+            <th>Místnost</th>
+            <th>IP</th>
+            <th>FW</th>
+            <th>ID</th>
+            <th>Akce</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="hint">
+      Klikni na zařízení pro rychlé ovládání (state + set GPIO).
+    </div>
+  </section>
+
+  <section class="panel" id="controlPanel" style="display:none;">
+    <div class="panel__title">Rychlé ovládání</div>
+
+    <div class="controlgrid">
+      <div>
+        <div class="label">Zařízení</div>
+        <div class="kv">
+          <div class="kv__k">ID</div><div class="kv__v"><code id="selId"></code></div>
+          <div class="kv__k">IP</div><div class="kv__v"><code id="selIp"></code></div>
+          <div class="kv__k">Název</div><div class="kv__v" id="selName"></div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" id="btnState">Načíst stav</button>
+          <button class="btn btn--ghost" id="btnHide">Skrýt</button>
+          <a class="btn btn--ghost" id="cfgLink" href="#">Konfigurace</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="label">Nastavit pin</div>
+        <div class="row2">
+          <input class="input" id="gpio" placeholder="GPIO (např. 26)">
+          <input class="input" id="value" placeholder="Value (0/1)">
+          <button class="btn" id="btnSet">Odeslat</button>
+        </div>
+        <div class="hint">Zařízení musí podporovat endpoint <code>/set</code>.</div>
+      </div>
+    </div>
+
+    <div class="label">State (JSON)</div>
+    <pre class="codeblock" id="stateBox">{}</pre>
+  </section>
+
+  <script src="/static/devices.js"></script>
+{% endblock %}
